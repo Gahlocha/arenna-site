@@ -20,7 +20,7 @@
   <header class="topo">
     <a class="marca" href="#inicio"><img src="img/logo.webp" alt="Airsoft Arena" width="120" height="78" /></a>
     <nav>
-      <a href="#graca">A graça</a>
+      <a href="#como">Como funciona</a>
       <a href="#arenas">Arenas</a>
       <a href="#arsenal">Arsenal</a>
       <a href="#progresso">Progresso</a>
@@ -46,38 +46,62 @@
       </ul>
       <div class="acoes">
         <a class="bt" href="#lista">Quero jogar primeiro</a>
-        <a class="bt fantasma" href="#graca">Como funciona</a>
+        <a class="bt fantasma" href="#como">Como funciona</a>
       </div>
     </div>
-    <a class="desce" href="#graca" aria-label="Rolar para baixo">⌄</a>
+    <a class="desce" href="#como" aria-label="Rolar para baixo">⌄</a>
   </section>
 
-  <!-- 2. a graça: o sistema de honra -->
-  <section id="graca" class="graca">
+  <!-- 2. como funciona: o que acontece quando você toma tiro -->
+  <section id="como" class="como">
     <div class="caixa">
-      <h2>Aqui ninguém marca o seu acerto.<br /><span>Quem tomou é que acusa.</span></h2>
-      <p class="lead">Como no campo de verdade. Não existe marcador de acerto: quem atira confia no olho e no ouvido. E quem toma tem uma escolha.</p>
-      <div class="cartas">
-        <article class="carta amarela">
-          <b class="ico">✋</b>
-          <h3>Tomou? Levanta a mão.</h3>
-          <p>A arma para e você tem 1,5 segundo para acusar. Acusou na hora, volta rápido e ganha fair play.</p>
-        </article>
-        <article class="carta roxa">
-          <b class="ico">🗡️</b>
-          <h3>Não levantou? Highlander.</h3>
-          <p>Continua jogando, como se nada fosse. Até o ranger de colete laranja te enxergar: cartão, gancho e abates anulados.</p>
-        </article>
-        <article class="carta preta">
-          <b class="ico">📣</b>
-          <h3>Acertou e ele não acusou?</h3>
-          <p>Grita. Se ele tomou mesmo, ou sobe a mão, ou sai. O campo inteiro ouve.</p>
-        </article>
-        <article class="carta laranja">
-          <b class="ico">🐒</b>
-          <h3>Gritou sem acertar? Tarzan.</h3>
-          <p>Perde pontos, a arma trava e todo mundo fica sabendo. O jogo ri da malandragem, nunca de quem joga.</p>
-        </article>
+      <p class="sobre">Como funciona</p>
+      <h2>Tomou tiro?<br /><span>O que acontece agora é com você.</span></h2>
+      <p class="lead">No Airsoft Arena não existe marcador de acerto, igual no campo de verdade. Ninguém te avisa que você foi atingido: quem tomou é que acusa. E todo mundo está de olho.</p>
+
+      <div class="fluxo">
+        <div class="passo comeco">
+          <span class="num">1</span>
+          <figure><img src="img/fotos/tomou.webp" alt="Um jogador acertado na máscara, com a mão para cima e o letreiro Tomou!" loading="lazy" /></figure>
+          <h3>A BB te acertou</h3>
+          <p>A arma para na hora. Você sabe que tomou. O resto do campo, ainda não.</p>
+        </div>
+
+        <div class="passo relogio">
+          <span class="num">2</span>
+          <div class="anel" aria-hidden="true"><b>1,5s</b></div>
+          <h3>Você tem 1,5 segundo</h3>
+          <p>Para apertar o botão e erguer a mão. Ou para fingir que não foi nada.</p>
+        </div>
+
+        <div class="caminhos">
+          <div class="caminho honesto">
+            <p class="rotulo">✋ Levantou a mão</p>
+            <ol>
+              <li><b>Volta rápido</b> para o jogo</li>
+              <li><b>Ganha fair play</b> e fama de jogador limpo</li>
+            </ol>
+            <p class="fim">É assim que se joga.</p>
+          </div>
+          <div class="caminho malandro">
+            <p class="rotulo">🗡️ Fingiu que não foi nada</p>
+            <ol>
+              <li>Vira <b>Highlander</b> e continua jogando, como se fosse imortal</li>
+              <li>Até o <b>ranger de colete laranja</b> te enxergar</li>
+              <li><b>Cartão, gancho</b> e todos os abates anulados</li>
+            </ol>
+            <p class="fim">Vale o risco?</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="outro-lado">
+        <h3>E do lado de quem atirou?</h3>
+        <div class="duas-regras">
+          <div><b class="ico">📣</b><p><strong>Acertou e o cara não acusou?</strong> Grite. Se ele tomou mesmo, ou sobe a mão ou sai do jogo.</p></div>
+          <div><b class="ico">🐒</b><p><strong>Gritou sem ter acertado?</strong> Você é o <strong>Tarzan</strong>: perde pontos, a arma trava e o campo inteiro fica sabendo.</p></div>
+        </div>
+        <p class="moral">O jogo ri da malandragem, nunca de quem joga.</p>
       </div>
     </div>
   </section>

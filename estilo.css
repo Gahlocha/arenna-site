@@ -22,7 +22,7 @@ h2 { font-size: clamp(38px, 5.4vw, 66px); }
 h2 span { color: var(--amarelo); display: inline-block; }
 h3 { font-size: 26px; }
 .caixa { width: min(var(--larg), 100% - 40px); margin: 0 auto; }
-section { padding: clamp(70px, 10vw, 130px) 0; position: relative; }
+section { padding: clamp(70px, 10vw, 130px) 0; position: relative; scroll-margin-top: 70px; }
 .lead { font-size: clamp(20px, 2vw, 24px); max-width: 720px; color: var(--cinza); margin: 0 0 1.4em; }
 .nota { color: #b9b2a2; font-size: 18px; }
 
@@ -65,19 +65,43 @@ section { padding: clamp(70px, 10vw, 130px) 0; position: relative; }
 .bbs i:nth-child(4) { top: 78%; animation-delay: 4.3s; rotate: -2deg; }
 .bbs i:nth-child(5) { top: 18%; animation-delay: 5s; rotate: 5deg; }
 
-/* 2. a graça */
-.graca { background: var(--amarelo); color: var(--noite); }
-.graca h2 span { color: var(--roxo); }
-.graca .lead { color: #3b2f10; }
-.cartas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
-.carta { border-radius: var(--raio); padding: 26px 24px 24px; box-shadow: 0 8px 0 #0002; transition: transform 0.2s; }
-.carta:hover { transform: translateY(-6px) rotate(-0.6deg); }
-.carta .ico { font-size: 44px; display: block; margin-bottom: 10px; }
-.carta p { margin: 0; font-size: 19px; }
-.carta.amarela { background: var(--papel); }
-.carta.roxa { background: var(--roxo); color: #fff; }
-.carta.preta { background: var(--tinta); color: var(--papel); }
-.carta.laranja { background: var(--laranja); color: var(--noite); }
+/* 2. como funciona */
+.como { background: var(--amarelo); color: var(--noite); overflow: hidden; }
+.como h2 span { color: var(--roxo); }
+.como .lead { color: #3b2f10; }
+.sobre { display: inline-block; margin: 0 0 14px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; font-size: 16px; background: var(--noite); color: var(--amarelo); padding: 4px 14px 5px; border-radius: 99px; }
+.fluxo { display: grid; grid-template-columns: 1fr 0.8fr 1.5fr; gap: 26px; align-items: stretch; margin-top: 10px; }
+.passo { background: var(--papel); border-radius: var(--raio); padding: 22px; position: relative; box-shadow: 0 8px 0 #0002; display: flex; flex-direction: column; }
+.passo h3 { margin: 12px 0 6px; }
+.passo p { margin: 0; font-size: 19px; }
+.num { position: absolute; top: -16px; left: -12px; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--roxo); color: #fff; font-weight: 800; font-size: 24px; box-shadow: 0 4px 0 #3a1270; }
+.passo figure { margin: 0; border-radius: 12px; overflow: hidden; }
+.passo figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 30%; }
+/* setas entre os passos */
+.passo::after { content: '➜'; position: absolute; right: -24px; top: 50%; translate: 0 -50%; font-size: 26px; color: var(--roxo); z-index: 2; }
+.relogio { align-items: center; text-align: center; justify-content: center; }
+.anel { width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--roxo) var(--p, 100%), #0001 0); animation: tique 1.5s linear infinite; }
+.anel b { width: 118px; height: 118px; border-radius: 50%; background: var(--papel); display: grid; place-items: center; font-size: 38px; font-weight: 800; }
+@property --p { syntax: '<percentage>'; inherits: false; initial-value: 100%; }
+@keyframes tique { from { --p: 100%; } to { --p: 0%; } }
+.caminhos { display: grid; grid-template-rows: 1fr 1fr; gap: 16px; }
+.caminho { border-radius: var(--raio); padding: 18px 22px; box-shadow: 0 8px 0 #0002; }
+.caminho ol { margin: 6px 0 8px; padding-left: 22px; font-size: 19px; }
+.caminho li { margin: 2px 0; }
+.caminho .rotulo { margin: 0; font-weight: 800; font-size: 24px; }
+.caminho .fim { margin: 0; font-weight: 800; font-size: 18px; opacity: 0.85; }
+.honesto { background: var(--papel); border-left: 8px solid #2fae5a; }
+.honesto .rotulo { color: #1f7a3d; }
+.malandro { background: var(--roxo); color: #fff; border-left: 8px solid var(--laranja); }
+.malandro b { color: var(--amarelo); }
+.outro-lado { margin-top: 44px; background: var(--noite); color: var(--papel); border-radius: var(--raio); padding: 26px 28px; }
+.outro-lado h3 { color: var(--amarelo); font-size: 30px; }
+.duas-regras { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.duas-regras div { display: flex; gap: 14px; align-items: flex-start; }
+.duas-regras .ico { font-size: 40px; line-height: 1; }
+.duas-regras p { margin: 0; font-size: 20px; color: var(--cinza); }
+.duas-regras strong { color: var(--papel); }
+.moral { margin: 18px 0 0; text-align: center; font-weight: 800; font-size: 22px; color: var(--amarelo); }
 
 /* 3. números */
 .numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); width: min(var(--larg), 100% - 40px); margin: 0 auto; padding: 60px 0; gap: 10px; text-align: center; }
@@ -204,6 +228,10 @@ section { padding: clamp(70px, 10vw, 130px) 0; position: relative; }
   .topo nav { display: none; }
   .topo .bt { margin-left: auto; }
   .grade-arenas { grid-template-columns: 1fr 1fr; }
+  .fluxo { grid-template-columns: 1fr; gap: 30px; }
+  .caminhos { grid-template-rows: auto; }
+  .passo::after { content: '⬇'; right: 50%; top: auto; bottom: -30px; translate: 50% 0; }
+  .duas-regras { grid-template-columns: 1fr; }
   .arena.destaque { grid-column: span 2; grid-row: auto; min-height: 300px; }
   .duas, .duas.invertida { grid-template-columns: 1fr; }
   .tela, .invertida .tela { transform: none; }
