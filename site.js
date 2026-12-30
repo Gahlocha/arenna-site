@@ -1,13 +1,8 @@
-/* Airsoft Arena: site de pré-lançamento. Sem framework e sem etapa de build: é abrir o index.html. */
+/* Airsoft Arena: site de apresentação. Sem framework. As badges, as patentes e a letra vêm do jogo: scripts/site.ts junta tudo em dist-site. */
 
-/**
- * Para onde vai a lista de espera. Enquanto estiver vazio, o formulário avisa que a lista abre em breve
- * e não guarda nada. Serve qualquer serviço que aceite POST com JSON (Formspree, Getform, um /api próprio...).
- */
-const LISTA_URL = '';
-
-// esteira das badges: as 77, embaralhadas, duas voltas seguidas para o laço não emendar
-const BADGES = ['aga','ameba','arranca','assobio','austral','batedeira','betoneira','bisavo','bisonte','bolinha','cabide','caboderodo','cabrito','caixote','camelo','canivete','canodepia','capaalta','carrinhodefeira','cicatriz','cincoconto','cincogas','cincosete','cochicho','coice','corneta','costura','defesa','defesalonga','doiscanudos','dozemola','dragao','enceradeira','enxada','espia','estacato','exercito','falado','ferrao','ferrolhovo','flauta','formadepizza','gasosa','gaucha','gaviao','grilo','marmita','marreco','matraca','mestre','modular','moladura','netuno','nona','ozi','quermesse','ralaqueijo','relampago','rolomassa','ronin','saboneteira','setimo','sussurro','tampinha','tatica','tcheca','tijolao','tijolobaiano','toco','toctoc','torta','trezoitao','trovao','vapor','varapau','vibora','xerife'];
+// esteira das badges: todas, embaralhadas, duas voltas seguidas para o laço não emendar
+// scripts/site.ts põe aqui a lista das que existem
+const BADGES = 'aga,ameba,arranca,assobio,austral,batedeira,betoneira,bisavo,bisonte,bolinha,cabide,caboderodo,cabrito,caixote,camelo,canivete,canodepia,capaalta,carrinhodefeira,cicatriz,cincoconto,cincogas,cincosete,cochicho,coice,colibri,corneta,costura,defesa,defesalonga,doiscanudos,dozemola,dragao,enceradeira,enxada,espia,estacato,estilingue,exercito,falado,ferrao,ferrolhovo,flauta,formadepizza,gasosa,gaucha,gaviao,grilo,marmita,marreco,matraca,mestre,modular,moladura,netuno,nona,ozi,picole,quermesse,ralaqueijo,relampago,rolomassa,ronin,sabonete,saboneteira,setimo,sussurro,tampinha,tatica,tcheca,tesourinha,tijolao,tijolobaiano,toco,toctoc,torta,trezoitao,trovao,vapor,vaptvupt,varapau,vibora,xerife'.split(',');
 const trilho = document.getElementById('trilho');
 if (trilho) {
   const l = [...BADGES].sort(() => Math.random() - 0.5);
@@ -45,32 +40,4 @@ const olho = new IntersectionObserver((l) => {
 document.querySelectorAll('section:not(.heroi) .caixa, .numeros, .esteira').forEach((el) => {
   el.classList.add('revela');
   olho.observe(el);
-});
-
-// lista de espera
-const form = document.getElementById('form-lista');
-const resposta = document.getElementById('resposta');
-const diz = (txt, ok) => {
-  resposta.textContent = txt;
-  resposta.className = 'resposta ' + (ok ? 'ok' : 'erro');
-};
-form?.addEventListener('submit', async (ev) => {
-  ev.preventDefault();
-  const d = Object.fromEntries(new FormData(form));
-  if (!String(d.nome || '').trim()) return diz('Faltou o seu nome.');
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(d.email || ''))) return diz('Esse e-mail parece errado.');
-  if (!d.aceite) return diz('Marque que aceita receber o aviso.');
-  if (!LISTA_URL) return diz('A lista abre em breve. Volte daqui a pouco!');
-  const bt = form.querySelector('button');
-  bt.disabled = true;
-  try {
-    const r = await fetch(LISTA_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ nome: d.nome, email: d.email, joga: d.joga, origem: location.href }) });
-    if (!r.ok) throw new Error(String(r.status));
-    form.reset();
-    diz('Pronto! Você está na lista. Tomou, levanta a mão. 🤚', true);
-  } catch {
-    diz('Não deu para enviar agora. Tente de novo em instantes.');
-  } finally {
-    bt.disabled = false;
-  }
 });
